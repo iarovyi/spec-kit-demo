@@ -10,3 +10,7 @@ specify init . --no-git
 ```
 specify check
 ```
+3. Fill constitution
+```
+/speckit.constitution Fill constitution for a static website based on the template
+```
