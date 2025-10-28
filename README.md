@@ -14,3 +14,11 @@ specify check
 ```
 /speckit.constitution Fill constitution for a static website based on the template
 ```
+4. Create baseline specification
+```
+/speckit.specity I want to build a website for my personal time management that follows ideas of Steve Jobs time management. All work can be categorized as noice or signal. Everyday there should be no more then 3 tasks of type signal because it represent most critical work that I should focus on. All other work is categorized as noise. Website should allow to manage work, categorize it, view signals. I should also be able to manage a list of impediments and goals.
+```
+It creates two files:
+ - `spec.md` with user scenarios, edge cases, requirements, success criteria
+ - `requirements.md` with content quality, requirements completeness, feature readiness, validation summary
+
