@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/contexts/AppContext";
 import { ToastProvider } from "@/contexts/ToastContext";
+import { InterruptionProvider } from "@/contexts/InterruptionContext";
 import { Navigation } from "@/components/layout/Navigation";
 import { ServiceWorkerRegistration } from "@/components/layout/ServiceWorkerRegistration";
 
@@ -45,8 +46,10 @@ export default function RootLayout({
         <ServiceWorkerRegistration />
         <ToastProvider>
           <AppProvider>
-            <Navigation />
-            {children}
+            <InterruptionProvider>
+              <Navigation />
+              {children}
+            </InterruptionProvider>
           </AppProvider>
         </ToastProvider>
       </body>

@@ -53,3 +53,49 @@ export type Task = z.infer<typeof TaskSchema>;
 export type Goal = z.infer<typeof GoalSchema>;
 export type Impediment = z.infer<typeof ImpedimentSchema>;
 export type StorageData = z.infer<typeof StorageSchema>;
+
+// Interruption validation schemas
+export const InterruptionSourceSchema = z.enum([
+    'phone_call',
+    'email',
+    'meeting',
+    'colleague',
+    'notification',
+    'personal',
+    'other',
+]);
+
+export const InterruptionSchema = z.object({
+    id: z.string().uuid(),
+    timestamp: z.string().datetime().refine(
+        (date) => new Date(date) <= new Date(),
+        { message: 'Timestamp cannot be in the future' }
+    ),
+    source: InterruptionSourceSchema,
+    notes: z.string().max(1000).default(''),
+    createdAt: z.string().datetime(),
+    updatedAt: z.string().datetime(),
+}).refine(
+    (data) => new Date(data.updatedAt) >= new Date(data.createdAt),
+    { message: 'updatedAt must be >= createdAt' }
+);
+
+export const CreateInterruptionInputSchema = z.object({
+    source: InterruptionSourceSchema,
+    notes: z.string().max(1000).default(''),
+    timestamp: z.string().datetime().optional(),
+});
+
+export const UpdateInterruptionInputSchema = z.object({
+    source: InterruptionSourceSchema.optional(),
+    notes: z.string().max(1000).optional(),
+    timestamp: z.string().datetime().optional(),
+}).refine(
+    (data) => Object.keys(data).length > 0,
+    { message: 'At least one field must be provided' }
+);
+
+export type InterruptionSourceType = z.infer<typeof InterruptionSourceSchema>;
+export type Interruption = z.infer<typeof InterruptionSchema>;
+export type CreateInterruptionInput = z.infer<typeof CreateInterruptionInputSchema>;
+export type UpdateInterruptionInput = z.infer<typeof UpdateInterruptionInputSchema>;

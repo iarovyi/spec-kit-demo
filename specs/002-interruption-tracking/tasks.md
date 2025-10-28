@@ -20,15 +20,15 @@
 
 **Purpose**: Add interruption types and validation schemas to existing codebase foundation
 
-- [ ] T001 [P] Add InterruptionSource enum to `src/types/index.ts` (values: phone_call, email, meeting, colleague, notification, personal, other)
-- [ ] T002 [P] Add Interruption interface to `src/types/index.ts` (fields: id, timestamp, source, notes, createdAt, updatedAt)
-- [ ] T003 [P] Add DailyData interface to `src/types/index.ts` (fields: date string, count number)
-- [ ] T004 [P] Add SourceAnalysis interface to `src/types/index.ts` (fields: source, count, percentage optional)
-- [ ] T005 [P] Add InterruptionSourceSchema to `src/lib/models/schemas.ts` using Zod enum
-- [ ] T006 [P] Add InterruptionSchema to `src/lib/models/schemas.ts` with validation (timestamp not future, updatedAt >= createdAt)
-- [ ] T007 [P] Add CreateInterruptionInputSchema to `src/lib/models/schemas.ts` (source required, notes optional max 1000, timestamp optional)
-- [ ] T008 [P] Add UpdateInterruptionInputSchema to `src/lib/models/schemas.ts` (all fields optional, at least one required)
-- [ ] T009 [P] Add INTERRUPTION_SOURCE_LABELS constant to `src/types/index.ts` mapping enum values to display labels
+- [x] T001 [P] Add InterruptionSource enum to `src/types/index.ts` (values: phone_call, email, meeting, colleague, notification, personal, other)
+- [x] T002 [P] Add Interruption interface to `src/types/index.ts` (fields: id, timestamp, source, notes, createdAt, updatedAt)
+- [x] T003 [P] Add DailyData interface to `src/types/index.ts` (fields: date string, count number)
+- [x] T004 [P] Add SourceAnalysis interface to `src/types/index.ts` (fields: source, count, percentage optional)
+- [x] T005 [P] Add InterruptionSourceSchema to `src/lib/models/schemas.ts` using Zod enum
+- [x] T006 [P] Add InterruptionSchema to `src/lib/models/schemas.ts` with validation (timestamp not future, updatedAt >= createdAt)
+- [x] T007 [P] Add CreateInterruptionInputSchema to `src/lib/models/schemas.ts` (source required, notes optional max 1000, timestamp optional)
+- [x] T008 [P] Add UpdateInterruptionInputSchema to `src/lib/models/schemas.ts` (all fields optional, at least one required)
+- [x] T009 [P] Add INTERRUPTION_SOURCE_LABELS constant to `src/types/index.ts` mapping enum values to display labels
 
 ---
 
@@ -38,11 +38,11 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T010 Create `src/lib/utils/chartUtils.ts` with aggregateByDay function (takes interruptions array and days number, returns DailyData array)
-- [ ] T011 Add aggregateBySource function to `src/lib/utils/chartUtils.ts` (takes interruptions array, returns SourceAnalysis array sorted by count descending)
-- [ ] T012 Add loadInterruptions function to `src/lib/storage/localStorage.ts` (key: 'signalNoise:interruptions', returns Interruption array or empty array)
-- [ ] T013 Add saveInterruptions function to `src/lib/storage/localStorage.ts` (takes interruptions array, saves to localStorage with error handling)
-- [ ] T014 Add clearInterruptions function to `src/lib/storage/localStorage.ts` (removes 'signalNoise:interruptions' key)
+- [x] T010 Create `src/lib/utils/chartUtils.ts` with aggregateByDay function (takes interruptions array and days number, returns DailyData array)
+- [x] T011 Add aggregateBySource function to `src/lib/utils/chartUtils.ts` (takes interruptions array, returns SourceAnalysis array sorted by count descending)
+- [x] T012 Add loadInterruptions function to `src/lib/storage/localStorage.ts` (key: 'signalNoise:interruptions', returns Interruption array or empty array)
+- [x] T013 Add saveInterruptions function to `src/lib/storage/localStorage.ts` (takes interruptions array, saves to localStorage with error handling)
+- [x] T014 Add clearInterruptions function to `src/lib/storage/localStorage.ts` (removes 'signalNoise:interruptions' key)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -56,31 +56,31 @@
 
 ### Implementation for User Story 1
 
-- [ ] T015 Create `src/contexts/InterruptionContext.tsx` with InterruptionProvider component and useInterruptions hook
-- [ ] T016 Add state management to InterruptionContext (interruptions array, isLoading, error)
-- [ ] T017 Add useEffect to InterruptionContext to load interruptions from localStorage on mount
-- [ ] T018 Implement createInterruption function in InterruptionContext (validate input, generate UUID, set timestamps, append to array, save to localStorage)
-- [ ] T019 Implement updateInterruption function in InterruptionContext (find by id, merge updates, update updatedAt, save to localStorage)
-- [ ] T020 Implement deleteInterruption function in InterruptionContext (filter out by id, save to localStorage)
-- [ ] T021 Implement getInterruptionById function in InterruptionContext (find in array by id)
-- [ ] T022 Add InterruptionProvider to `src/app/layout.tsx` wrapping children (after ToastProvider)
-- [ ] T023 [P] [US1] Create `src/lib/hooks/useInterruptions.ts` re-exporting useInterruptions from context
-- [ ] T024 [P] [US1] Create `src/components/interruptions/InterruptionForm.tsx` with form state (source dropdown, notes textarea)
-- [ ] T025 [US1] Add form submission handler to InterruptionForm calling createInterruption with loading state
-- [ ] T026 [US1] Add success/error toast notifications to InterruptionForm using ToastContext
-- [ ] T027 [US1] Add form validation and disabled state to InterruptionForm (source required, notes max 1000 chars)
-- [ ] T028 [P] [US1] Create `src/components/interruptions/InterruptionItem.tsx` displaying timestamp, source label, notes with edit/delete buttons
-- [ ] T029 [US1] Add formatTimestamp utility to InterruptionItem using Intl.DateTimeFormat for local timezone display
-- [ ] T030 [US1] Add inline edit mode to InterruptionItem (edit button toggles edit form, update button calls updateInterruption)
-- [ ] T031 [US1] Add delete confirmation to InterruptionItem (confirm dialog before calling deleteInterruption)
-- [ ] T032 [P] [US1] Create `src/components/interruptions/InterruptionList.tsx` rendering InterruptionItem components in reverse chronological order
-- [ ] T033 [US1] Add empty state to InterruptionList when no interruptions exist (friendly message encouraging first log)
-- [ ] T034 [US1] Add loading state to InterruptionList while data loads
-- [ ] T035 [P] [US1] Create `src/app/interruptions/page.tsx` with main layout (heading, sections with aria-labels)
-- [ ] T036 [US1] Add InterruptionForm to interruptions page in "Log New Interruption" section
-- [ ] T037 [US1] Add InterruptionList to interruptions page in "Recent Interruptions" section
-- [ ] T038 [US1] Add "Interruptions" link to `src/components/layout/Navigation.tsx` (href="/interruptions")
-- [ ] T039 [US1] Add today's interruption count to `src/components/layout/DailyOverview.tsx` using useInterruptions hook and date filtering
+- [x] T015 Create `src/contexts/InterruptionContext.tsx` with InterruptionProvider component and useInterruptions hook
+- [x] T016 Add state management to InterruptionContext (interruptions array, isLoading, error)
+- [x] T017 Add useEffect to InterruptionContext to load interruptions from localStorage on mount
+- [x] T018 Implement createInterruption function in InterruptionContext (validate input, generate UUID, set timestamps, append to array, save to localStorage)
+- [x] T019 Implement updateInterruption function in InterruptionContext (find by id, merge updates, update updatedAt, save to localStorage)
+- [x] T020 Implement deleteInterruption function in InterruptionContext (filter out by id, save to localStorage)
+- [x] T021 Implement getInterruptionById function in InterruptionContext (find in array by id)
+- [x] T022 Add InterruptionProvider to `src/app/layout.tsx` wrapping children (after ToastProvider)
+- [x] T023 [P] [US1] Create `src/lib/hooks/useInterruptions.ts` re-exporting useInterruptions from context
+- [x] T024 [P] [US1] Create `src/components/interruptions/InterruptionForm.tsx` with form state (source dropdown, notes textarea)
+- [x] T025 [US1] Add form submission handler to InterruptionForm calling createInterruption with loading state
+- [x] T026 [US1] Add success/error toast notifications to InterruptionForm using ToastContext
+- [x] T027 [US1] Add form validation and disabled state to InterruptionForm (source required, notes max 1000 chars)
+- [x] T028 [P] [US1] Create `src/components/interruptions/InterruptionItem.tsx` displaying timestamp, source label, notes with edit/delete buttons
+- [x] T029 [US1] Add formatTimestamp utility to InterruptionItem using Intl.DateTimeFormat for local timezone display
+- [x] T030 [US1] Add inline edit mode to InterruptionItem (edit button toggles edit form, update button calls updateInterruption)
+- [x] T031 [US1] Add delete confirmation to InterruptionItem (confirm dialog before calling deleteInterruption)
+- [x] T032 [P] [US1] Create `src/components/interruptions/InterruptionList.tsx` rendering InterruptionItem components in reverse chronological order
+- [x] T033 [US1] Add empty state to InterruptionList when no interruptions exist (friendly message encouraging first log)
+- [x] T034 [US1] Add loading state to InterruptionList while data loads
+- [x] T035 [P] [US1] Create `src/app/interruptions/page.tsx` with main layout (heading, sections with aria-labels)
+- [x] T036 [US1] Add InterruptionForm to interruptions page in "Log New Interruption" section
+- [x] T037 [US1] Add InterruptionList to interruptions page in "Recent Interruptions" section
+- [x] T038 [US1] Add "Interruptions" link to `src/components/layout/Navigation.tsx` (href="/interruptions")
+- [x] T039 [US1] Add today's interruption count to `src/components/layout/DailyOverview.tsx` using useInterruptions hook and date filtering
 
 **Checkpoint**: User Story 1 MVP complete - users can log, view, edit, and delete interruptions
 
