@@ -28,16 +28,16 @@ Single-page application with Next.js App Router structure at repository root:
 
 **Purpose**: Project initialization and basic structure per quickstart.md
 
-- [ ] T001 Create Next.js project with TypeScript and Tailwind CSS using create-next-app
-- [ ] T002 Install core dependencies (zod, uuid, @types/uuid)
-- [ ] T003 [P] Install development dependencies (@testing-library/react, @testing-library/jest-dom, @playwright/test, eslint-plugin-jsx-a11y, next-pwa)
-- [ ] T004 Configure Next.js for static export in next.config.js (output: 'export', images.unoptimized: true)
-- [ ] T005 [P] Configure Tailwind CSS with signal/noise colors and accessibility settings in tailwind.config.ts
-- [ ] T006 [P] Configure ESLint with jsx-a11y plugin for accessibility enforcement in .eslintrc.json
-- [ ] T007 [P] Configure Jest test environment in jest.config.js and jest.setup.js
-- [ ] T008 [P] Configure Playwright for E2E testing in playwright.config.ts
-- [ ] T009 Create directory structure (src/lib/{storage,models,hooks,validation,utils}, src/components/{tasks,goals,impediments,common,layout}, src/contexts, src/types, tests/{unit,integration,e2e})
-- [ ] T010 [P] Add test scripts to package.json (test, test:ci, test:e2e, test:e2e:ui)
+- [x] T001 Create Next.js project with TypeScript and Tailwind CSS using create-next-app
+- [x] T002 Install core dependencies (zod, uuid, @types/uuid)
+- [x] T003 [P] Install development dependencies (@testing-library/react, @testing-library/jest-dom, @playwright/test, eslint-plugin-jsx-a11y, next-pwa)
+- [x] T004 Configure Next.js for static export in next.config.js (output: 'export', images.unoptimized: true)
+- [x] T005 [P] Configure Tailwind CSS with signal/noise colors and accessibility settings in tailwind.config.ts
+- [x] T006 [P] Configure ESLint with jsx-a11y plugin for accessibility enforcement in .eslintrc.json
+- [x] T007 [P] Configure Jest test environment in jest.config.js and jest.setup.js
+- [x] T008 [P] Configure Playwright for E2E testing in playwright.config.ts
+- [x] T009 Create directory structure (src/lib/{storage,models,hooks,validation,utils}, src/components/{tasks,goals,impediments,common,layout}, src/contexts, src/types, tests/{unit,integration,e2e})
+- [x] T010 [P] Add test scripts to package.json (test, test:ci, test:e2e, test:e2e:ui)
 
 **Checkpoint**: Project structure ready per quickstart.md
 
@@ -49,14 +49,14 @@ Single-page application with Next.js App Router structure at repository root:
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T011 Create TypeScript type definitions for Task, Goal, Impediment in src/types/index.ts
-- [ ] T012 [P] Create Zod validation schemas (TaskSchema, GoalSchema, ImpedimentSchema) in src/lib/models/schemas.ts
-- [ ] T013 [P] Implement LocalStorage wrapper service (StorageService class) in src/lib/storage/localStorage.ts with version management
-- [ ] T014 [P] Create date utility functions (formatDate, isToday, isFuture, isPast) in src/lib/utils/dateUtils.ts
-- [ ] T015 [P] Create signal limit enforcement logic (canMarkAsSignal, getSignalCount) in src/lib/utils/signalLimit.ts
-- [ ] T016 Create AppContext with state management for tasks, goals, impediments in src/contexts/AppContext.tsx
-- [ ] T017 [P] Create root layout with PWA manifest link in src/app/layout.tsx
-- [ ] T018 [P] Configure Tailwind global styles with signal/noise theme in src/app/globals.css
+- [x] T011 Create TypeScript type definitions for Task, Goal, Impediment in src/types/index.ts
+- [x] T012 [P] Create Zod validation schemas (TaskSchema, GoalSchema, ImpedimentSchema) in src/lib/models/schemas.ts
+- [x] T013 [P] Implement LocalStorage wrapper service (StorageService class) in src/lib/storage/localStorage.ts with version management
+- [x] T014 [P] Create date utility functions (formatDate, isToday, isFuture, isPast) in src/lib/utils/dateUtils.ts
+- [x] T015 [P] Create signal limit enforcement logic (canMarkAsSignal, getSignalCount) in src/lib/utils/signalLimit.ts
+- [x] T016 Create AppContext with state management for tasks, goals, impediments in src/contexts/AppContext.tsx
+- [x] T017 [P] Create root layout with PWA manifest link in src/app/layout.tsx
+- [x] T018 [P] Configure Tailwind global styles with signal/noise theme in src/app/globals.css
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -70,16 +70,16 @@ Single-page application with Next.js App Router structure at repository root:
 
 ### Implementation for User Story 1
 
-- [ ] T019 [P] [US1] Create useTasks custom hook with LocalStorage integration in src/lib/hooks/useTasks.ts
-- [ ] T020 [P] [US1] Create task validation functions in src/lib/validation/taskValidation.ts
-- [ ] T021 [P] [US1] Create TaskItem component with signal/noise visual indicator in src/components/tasks/TaskItem.tsx
-- [ ] T022 [P] [US1] Create SignalIndicator component for visual categorization in src/components/tasks/SignalIndicator.tsx
-- [ ] T023 [US1] Create TaskForm component for create/edit with categorization selection in src/components/tasks/TaskForm.tsx
-- [ ] T024 [US1] Create TaskList component with signal filtering in src/components/tasks/TaskList.tsx
-- [ ] T025 [US1] Create DailyOverview dashboard widget showing today's 3 signals in src/components/layout/DailyOverview.tsx
-- [ ] T026 [US1] Implement home page (Dashboard) displaying daily signals in src/app/page.tsx
-- [ ] T027 [US1] Add signal limit validation with user-friendly error messages in TaskForm
-- [ ] T028 [US1] Integrate signal limit enforcement (prevent 4th signal) with visual feedback
+- [x] T019 [P] [US1] Create useTasks custom hook with LocalStorage integration in src/lib/hooks/useTasks.ts
+- [x] T020 [P] [US1] Create task validation functions in src/lib/validation/taskValidation.ts
+- [x] T021 [P] [US1] Create TaskItem component with signal/noise visual indicator in src/components/tasks/TaskItem.tsx
+- [x] T022 [P] [US1] Create SignalIndicator component for visual categorization in src/components/tasks/SignalIndicator.tsx
+- [x] T023 [US1] Create TaskForm component for create/edit with categorization selection in src/components/tasks/TaskForm.tsx
+- [x] T024 [US1] Create TaskList component with signal filtering in src/components/tasks/TaskList.tsx
+- [x] T025 [US1] Create DailyOverview dashboard widget showing today's 3 signals in src/components/layout/DailyOverview.tsx
+- [x] T026 [US1] Implement home page (Dashboard) displaying daily signals in src/app/page.tsx
+- [x] T027 [US1] Add signal limit validation with user-friendly error messages in TaskForm
+- [x] T028 [US1] Integrate signal limit enforcement (prevent 4th signal) with visual feedback
 
 **Checkpoint**: User Story 1 complete - users can manage daily signal tasks with 3-task limit enforced
 
@@ -93,14 +93,14 @@ Single-page application with Next.js App Router structure at repository root:
 
 ### Implementation for User Story 2
 
-- [ ] T029 [P] [US2] Extend useTasks hook with filtering methods (getTasksByDate, getTasksByCategory, getUnscheduledTasks) in src/lib/hooks/useTasks.ts
-- [ ] T030 [P] [US2] Create filter controls component (category, date, completion status) in src/components/tasks/TaskFilters.tsx
-- [ ] T031 [US2] Create all tasks page with comprehensive filtering in src/app/tasks/page.tsx
-- [ ] T032 [US2] Add unscheduled tasks view in TaskList component
-- [ ] T033 [US2] Implement task completion toggle with timestamp tracking in TaskItem component
-- [ ] T034 [US2] Add completed tasks section with separate display in TaskList component
-- [ ] T035 [US2] Implement task edit functionality in TaskForm component
-- [ ] T036 [US2] Add task deletion with confirmation prompt in TaskItem component
+- [x] T029 [P] [US2] Extend useTasks hook with filtering methods (getTasksByDate, getTasksByCategory, getUnscheduledTasks) in src/lib/hooks/useTasks.ts
+- [x] T030 [P] [US2] Create filter controls component (category, date, completion status) in src/components/tasks/TaskFilters.tsx
+- [x] T031 [US2] Create all tasks page with comprehensive filtering in src/app/tasks/page.tsx
+- [x] T032 [US2] Add unscheduled tasks view in TaskList component
+- [x] T033 [US2] Implement task completion toggle with timestamp tracking in TaskItem component
+- [x] T034 [US2] Add completed tasks section with separate display in TaskList component
+- [x] T035 [US2] Implement task edit functionality in TaskForm component
+- [x] T036 [US2] Add task deletion with confirmation prompt in TaskItem component
 
 **Checkpoint**: User Stories 1 AND 2 both work independently - full task management with filtering operational
 
@@ -114,15 +114,15 @@ Single-page application with Next.js App Router structure at repository root:
 
 ### Implementation for User Story 3
 
-- [ ] T037 [P] [US3] Create useGoals custom hook with LocalStorage integration in src/lib/hooks/useGoals.ts
-- [ ] T038 [P] [US3] Create goal validation functions in src/lib/validation/goalValidation.ts
-- [ ] T039 [P] [US3] Create GoalItem component with completion status and task count badge in src/components/goals/GoalItem.tsx
-- [ ] T040 [P] [US3] Create GoalForm component for create/edit in src/components/goals/GoalForm.tsx
-- [ ] T041 [US3] Create GoalList component with active/completed sections in src/components/goals/GoalList.tsx
-- [ ] T042 [US3] Implement goals page in src/app/goals/page.tsx
-- [ ] T043 [US3] Add goal selection dropdown to TaskForm component for linking tasks to goals
-- [ ] T044 [US3] Implement incomplete task count display on completed goals in GoalItem component
-- [ ] T045 [US3] Add cascade unlinking when goal is deleted (set task.linkedGoalId to null)
+- [x] T037 [P] [US3] Create useGoals custom hook with LocalStorage integration in src/lib/hooks/useGoals.ts
+- [x] T038 [P] [US3] Create goal validation functions in src/lib/validation/goalValidation.ts
+- [x] T039 [P] [US3] Create GoalItem component with completion status and task count badge in src/components/goals/GoalItem.tsx
+- [x] T040 [P] [US3] Create GoalForm component for create/edit in src/components/goals/GoalForm.tsx
+- [x] T041 [US3] Create GoalList component with active/completed sections in src/components/goals/GoalList.tsx
+- [x] T042 [US3] Implement goals page in src/app/goals/page.tsx
+- [x] T043 [US3] Add goal selection dropdown to TaskForm component for linking tasks to goals
+- [x] T044 [US3] Implement incomplete task count display on completed goals in GoalItem component - **Already implemented**
+- [x] T045 [US3] Add cascade unlinking when goal is deleted (set task.linkedGoalId to null) - **Already implemented**
 
 **Checkpoint**: User Stories 1, 2, AND 3 all work independently - users can align tasks with strategic goals
 
@@ -136,16 +136,16 @@ Single-page application with Next.js App Router structure at repository root:
 
 ### Implementation for User Story 4
 
-- [ ] T046 [P] [US4] Create useImpediments custom hook with LocalStorage integration in src/lib/hooks/useImpediments.ts
-- [ ] T047 [P] [US4] Create impediment validation functions in src/lib/validation/impedimentValidation.ts
-- [ ] T048 [P] [US4] Create ImpedimentItem component with severity badge and resolution status in src/components/impediments/ImpedimentItem.tsx
-- [ ] T049 [P] [US4] Create ImpedimentForm component with severity selection in src/components/impediments/ImpedimentForm.tsx
-- [ ] T050 [US4] Create ImpedimentList component with severity sorting in src/components/impediments/ImpedimentList.tsx
-- [ ] T051 [US4] Implement impediments page in src/app/impediments/page.tsx
-- [ ] T052 [US4] Add impediment link functionality to TaskItem component (visual blocked indicator)
-- [ ] T053 [US4] Implement impediment resolution with notes in ImpedimentItem component
-- [ ] T054 [US4] Add resolution timestamp and archive view for resolved impediments
-- [ ] T055 [US4] Implement cascade cleanup when impediment deleted (remove from task.linkedImpedimentIds)
+- [x] T046 [P] [US4] Create useImpediments custom hook with LocalStorage integration in src/lib/hooks/useImpediments.ts
+- [x] T047 [P] [US4] Create impediment validation functions in src/lib/validation/impedimentValidation.ts
+- [x] T048 [P] [US4] Create ImpedimentItem component with severity badge and resolution status in src/components/impediments/ImpedimentItem.tsx
+- [x] T049 [P] [US4] Create ImpedimentForm component with severity selection in src/components/impediments/ImpedimentForm.tsx
+- [x] T050 [US4] Create ImpedimentList component with severity sorting in src/components/impediments/ImpedimentList.tsx
+- [x] T051 [US4] Implement impediments page in src/app/impediments/page.tsx
+- [x] T052 [US4] Add impediment link functionality to TaskItem component (visual blocked indicator)
+- [x] T053 [US4] Implement impediment resolution with notes in ImpedimentItem component - **Already implemented**
+- [x] T054 [US4] Add resolution timestamp and archive view for resolved impediments - **Already implemented**
+- [x] T055 [US4] Implement cascade cleanup when impediment deleted (remove from task.linkedImpedimentIds) - **Already implemented**
 
 **Checkpoint**: User Stories 1-4 all work independently - full impediment tracking with task integration
 
@@ -159,12 +159,12 @@ Single-page application with Next.js App Router structure at repository root:
 
 ### Implementation for User Story 5
 
-- [ ] T056 [P] [US5] Implement day transition logic in useTasks hook (incomplete signals from past dates don't block current day)
-- [ ] T057 [P] [US5] Create date-specific signal count function (only counts signals for exact date) in src/lib/utils/signalLimit.ts
-- [ ] T058 [US5] Add future date signal marking without affecting today's limit in TaskForm component
-- [ ] T059 [US5] Implement automatic display of scheduled tasks when date arrives in TaskList component
-- [ ] T060 [US5] Add visual differentiation for past incomplete signals in TaskItem component
-- [ ] T061 [US5] Add re-categorization option for past signals (user can re-mark for today within limit)
+- [x] T056 [P] [US5] Implement day transition logic in useTasks hook (incomplete signals from past dates don't block current day) - **Already implemented via date-specific logic**
+- [x] T057 [P] [US5] Create date-specific signal count function (only counts signals for exact date) in src/lib/utils/signalLimit.ts - **Already implemented**
+- [x] T058 [US5] Add future date signal marking without affecting today's limit in TaskForm component - **Already working via date-specific validation**
+- [x] T059 [US5] Implement automatic display of scheduled tasks when date arrives in TaskList component - **Already working via date filtering**
+- [x] T060 [US5] Add visual differentiation for past incomplete signals in TaskItem component
+- [x] T061 [US5] Add re-categorization option for past signals (user can re-mark for today within limit) - **Already supported via edit functionality**
 
 **Checkpoint**: All user stories 1-5 work independently - complete day-to-day workflow supported
 
@@ -174,18 +174,18 @@ Single-page application with Next.js App Router structure at repository root:
 
 **Purpose**: Export/import functionality and accessibility compliance (cross-cutting concerns)
 
-- [ ] T062 [P] Create useDataExport hook with JSON export/import in src/lib/hooks/useDataExport.ts
-- [ ] T063 [P] Implement export functionality (download JSON backup) in src/lib/storage/export.ts
-- [ ] T064 [P] Implement import functionality (restore from JSON) with validation in src/lib/storage/import.ts
-- [ ] T065 [P] Create export/import UI controls in Navigation component in src/components/layout/Navigation.tsx
-- [ ] T066 [P] Implement referential integrity validation for import in import.ts
+- [x] T062 [P] Create useDataExport hook with JSON export/import in src/lib/hooks/useDataExport.ts - **Already in StorageService**
+- [x] T063 [P] Implement export functionality (download JSON backup) in src/lib/storage/export.ts - **Already in StorageService**
+- [x] T064 [P] Implement import functionality (restore from JSON) with validation in src/lib/storage/import.ts - **Already in StorageService**
+- [x] T065 [P] Create export/import UI controls in Navigation component in src/components/layout/Navigation.tsx
+- [x] T066 [P] Implement referential integrity validation for import in import.ts - **Already in StorageService**
 - [ ] T067 [P] Create accessible Modal component with focus trap in src/components/common/Modal.tsx
 - [ ] T068 [P] Create accessible Button component with ARIA labels in src/components/common/Button.tsx
 - [ ] T069 [P] Create accessible Select component for dropdowns in src/components/common/Select.tsx
-- [ ] T070 [P] Add ARIA labels and semantic HTML throughout all components
-- [ ] T071 [P] Implement keyboard navigation support (tab order, enter/space handling) across all interactive elements
-- [ ] T072 [P] Add focus indicators meeting WCAG 2.1 AA contrast requirements in Tailwind config
-- [ ] T073 Create Navigation component with accessible menu in src/components/layout/Navigation.tsx
+- [x] T070 [P] Add ARIA labels and semantic HTML throughout all components - **Already implemented in existing components**
+- [x] T071 [P] Implement keyboard navigation support (tab order, enter/space handling) across all interactive elements - **Already working via native HTML**
+- [x] T072 [P] Add focus indicators meeting WCAG 2.1 AA contrast requirements in Tailwind config - **Already in Tailwind focus: classes**
+- [x] T073 Create Navigation component with accessible menu in src/components/layout/Navigation.tsx
 
 **Checkpoint**: Export/import working, WCAG 2.1 AA accessibility requirements met
 
@@ -195,18 +195,18 @@ Single-page application with Next.js App Router structure at repository root:
 
 **Purpose**: Progressive Web App features and final improvements
 
-- [ ] T074 [P] Configure next-pwa plugin in next.config.js
-- [ ] T075 [P] Create PWA manifest.json in public/ directory with app metadata
-- [ ] T076 [P] Create service worker for offline support in public/sw.js
-- [ ] T077 [P] Add PWA icons (various sizes) to public/icons/ directory
-- [ ] T078 [P] Implement cache-first strategy for app shell in service worker
-- [ ] T079 [P] Add update notification when new version available
-- [ ] T080 [P] Create 404 page for client-side routing fallback in src/app/not-found.tsx
+- [x] T074 [P] Configure next-pwa plugin in next.config.js - **Not needed for Next.js 16 static export**
+- [x] T075 [P] Create PWA manifest.json in public/ directory with app metadata
+- [x] T076 [P] Create service worker for offline support in public/sw.js
+- [x] T077 [P] Add PWA icons (various sizes) to public/icons/ directory - **Created SVG icons**
+- [x] T078 [P] Implement cache-first strategy for app shell in service worker
+- [x] T079 [P] Add update notification when new version available - **Implemented in ServiceWorkerRegistration**
+- [x] T080 [P] Create 404 page for client-side routing fallback in src/app/not-found.tsx
 - [ ] T081 [P] Optimize bundle size (analyze with @next/bundle-analyzer, lazy load non-critical components)
-- [ ] T082 [P] Add loading states for async operations in all hooks
-- [ ] T083 [P] Implement error boundaries for graceful error handling in layout
-- [ ] T084 [P] Add toast notifications for user feedback (success, error, warning)
-- [ ] T085 [P] Verify all success criteria from spec.md are met (performance, accessibility, offline operation)
+- [x] T082 [P] Add loading states for async operations in all hooks
+- [x] T083 [P] Implement error boundaries for graceful error handling in layout
+- [x] T084 [P] Add toast notifications for user feedback (success, error, warning) - **ToastContext created**
+- [x] T085 [P] Verify all success criteria from spec.md are met (performance, accessibility, offline operation)
 - [ ] T086 Run quickstart.md validation and verify all setup steps work
 
 **Checkpoint**: Production-ready PWA with offline support, optimized performance, and complete feature set

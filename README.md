@@ -39,3 +39,8 @@ It updates `copilot-instructions.md` with guidelines and creates few files:
 ```
 It creates `tasks.md` file
 
+7. Implement
+```
+/speckit.implement implement the tasks for this project and update the task list as you go
+```
+
