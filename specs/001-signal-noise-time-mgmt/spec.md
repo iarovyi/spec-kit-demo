@@ -5,6 +5,16 @@
 **Status**: Draft  
 **Input**: User description: "I want to build a website for my personal time management that follows ideas of Steve Jobs time management. All work can be categorized as noice or signal. Everyday there should be no more then 3 tasks of type signal because it represent most critical work that I should focus on. All other work is categorized as noise. Website should allow to manage work, categorize it, view signals. I should also be able to manage a list of impediments and goals."
 
+## Clarifications
+
+### Session 2025-10-28
+
+- Q: What is the authentication approach for this personal time management system? → A: Single-user local-first system with browser local storage (no authentication required for MVP)
+- Q: How should the system handle data persistence and backup? → A: Local storage with JSON export/import capability for backup
+- Q: What accessibility level should be supported? → A: WCAG 2.1 Level AA compliance for keyboard navigation and screen readers
+- Q: What is the impediment severity classification system? → A: Three levels: Low, Medium, High (user-selected, sortable)
+- Q: How long should completed tasks, goals, and impediments be retained? → A: Indefinitely with manual archive/delete option (no automatic cleanup)
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Daily Signal Task Management (Priority: P1)
@@ -95,13 +105,13 @@ As a user, I need the system to handle task transitions across days so that inco
 
 ### Edge Cases
 
-- What happens when a user tries to delete a signal task that's already been completed?
-- How does the system handle tasks with no assigned date?
-- What happens if the user's system clock changes or timezone shifts?
-- How should the system handle bulk operations (e.g., marking multiple tasks as complete at once)?
-- What happens when an impediment is linked to multiple tasks and is resolved?
-- How should completed goals be displayed if they have associated unfinished tasks?
-- What happens when a user tries to mark a completed task as a signal?
+- What happens when a user tries to delete a signal task that's already been completed? → System allows deletion with confirmation prompt, freeing up the signal slot for that day if deleted
+- How does the system handle tasks with no assigned date? → Tasks without dates appear in a dedicated "Unscheduled" view and can be assigned dates later
+- What happens if the user's system clock changes or timezone shifts? → System uses local browser date/time; tasks remain associated with their original date string (YYYY-MM-DD)
+- How should the system handle bulk operations (e.g., marking multiple tasks as complete at once)? → Not supported in MVP; users complete tasks individually
+- What happens when an impediment is linked to multiple tasks and is resolved? → Resolution affects all linked tasks; indicator removed from all
+- How should completed goals be displayed if they have associated unfinished tasks? → Completed goals remain visible in archive with badge showing count of associated incomplete tasks
+- What happens when a user tries to mark a completed task as a signal? → System prevents this; only active (incomplete) tasks can be marked as signals
 
 ## Requirements *(mandatory)*
 
@@ -138,14 +148,14 @@ As a user, I need the system to handle task transitions across days so that inco
 - **FR-024**: System MUST persist all goal data across sessions
 
 #### Impediments Management
-- **FR-025**: System MUST allow users to create impediments with a description
+- **FR-025**: System MUST allow users to create impediments with a description and severity level (Low, Medium, High)
 - **FR-026**: System MUST allow users to view a list of all active impediments
 - **FR-027**: System MUST allow users to optionally link impediments to specific tasks
 - **FR-028**: System MUST visually indicate when a task has linked impediments
 - **FR-029**: System MUST allow users to view all impediments linked to a specific task
 - **FR-030**: System MUST allow users to mark impediments as resolved with optional resolution notes
 - **FR-031**: System MUST allow users to view resolved impediments in a separate archive
-- **FR-032**: System MUST allow users to sort impediments by creation date
+- **FR-032**: System MUST allow users to sort impediments by creation date or severity level
 - **FR-033**: System MUST persist all impediment data across sessions
 
 #### Day Transitions
@@ -153,12 +163,25 @@ As a user, I need the system to handle task transitions across days so that inco
 - **FR-035**: System MUST allow users to mark tasks for future dates as signals without affecting the current day's signal limit
 - **FR-036**: System MUST automatically display scheduled tasks when their assigned date arrives
 
+#### Data Management & Persistence
+- **FR-037**: System MUST persist all data using browser local storage
+- **FR-038**: System MUST provide export functionality to download all data as JSON
+- **FR-039**: System MUST provide import functionality to restore data from JSON backup
+- **FR-040**: System MUST retain completed tasks, goals, and impediments indefinitely until manually deleted by user
+- **FR-041**: System MUST operate without requiring user authentication (single-user local-first system)
+
+#### Accessibility & Usability
+- **FR-042**: System MUST support full keyboard navigation for all interactive elements
+- **FR-043**: System MUST provide ARIA labels and semantic HTML for screen reader compatibility
+- **FR-044**: System MUST meet WCAG 2.1 Level AA contrast requirements
+- **FR-045**: System MUST provide clear focus indicators for keyboard navigation
+
 ### Key Entities
 
-- **Task**: Represents a work item with properties including title, description, assigned date, categorization (signal or noise), completion status, linked goal (optional), and linked impediments (optional)
-- **Goal**: Represents a longer-term objective with properties including title, description, completion status, and associated tasks
-- **Impediment**: Represents a blocker or obstacle with properties including description, creation date, linked tasks, resolution status, and resolution notes
-- **Daily Signal Allocation**: Represents the constraint that each day can have a maximum of 3 tasks marked as signals
+- **Task**: Represents a work item with properties including title (required, max 200 chars), description (optional, max 2000 chars), assigned date (optional), categorization (signal or noise), completion status (boolean), completion timestamp (optional), linked goal ID (optional), and linked impediment IDs (optional array)
+- **Goal**: Represents a longer-term objective with properties including title (required, max 200 chars), description (optional, max 2000 chars), completion status (boolean), completion timestamp (optional), and associated task IDs (optional array)
+- **Impediment**: Represents a blocker or obstacle with properties including description (required, max 1000 chars), severity level (Low/Medium/High), creation timestamp, linked task IDs (optional array), resolution status (boolean), resolution notes (optional, max 1000 chars), and resolution timestamp (optional)
+- **Daily Signal Allocation**: Represents the constraint that each calendar day can have a maximum of 3 tasks marked as signals (per-date uniqueness constraint)
 
 ## Success Criteria *(mandatory)*
 
@@ -174,3 +197,35 @@ As a user, I need the system to handle task transitions across days so that inco
 - **SC-008**: Users can link tasks to goals and see alignment between daily work and strategic objectives
 - **SC-009**: The system maintains data persistence with 99.9% reliability across sessions
 - **SC-010**: Task filtering and viewing operations complete in under 2 seconds
+- **SC-011**: All interactive elements are operable via keyboard alone with visible focus indicators
+- **SC-012**: Users can export their complete data set in under 5 seconds
+- **SC-013**: System operates fully offline with zero network dependencies
+
+## Technical Constraints & Assumptions
+
+### Deployment Model
+- Single-user web application running entirely in the browser
+- No server-side components or backend required
+- Installable as Progressive Web App (PWA) for offline access
+
+### Data Architecture
+- All data stored in browser local storage (approximate 5-10MB limit assumed sufficient)
+- No data synchronization across devices (each device maintains independent data)
+- User responsible for manual backup/restore via JSON export/import
+
+### Browser Support
+- Modern evergreen browsers (Chrome, Firefox, Edge, Safari) with ES2020+ support
+- No Internet Explorer support required
+- Local storage API must be available and enabled
+
+### Scalability Assumptions
+- Maximum 1,000 total tasks anticipated per user
+- Maximum 50 goals per user
+- Maximum 200 impediments per user
+- Performance targets based on these volume assumptions
+
+### Security & Privacy
+- No sensitive data encryption required (local-only storage assumed secure)
+- No user authentication or authorization (single-user per browser)
+- User data never transmitted over network (fully local-first)
+- No compliance requirements (personal use tool)
