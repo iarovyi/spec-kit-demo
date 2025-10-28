@@ -22,3 +22,13 @@ It creates two files:
  - `spec.md` with user scenarios, edge cases, requirements, success criteria
  - `requirements.md` with content quality, requirements completeness, feature readiness, validation summary
 
+5. Create plan
+```
+/speckit.plan I plan to use next.js.
+```
+It updates `copilot-instructions.md` with guidelines and creates few files:
+ - `plan.md` with stack, project structure, code structure
+ - `quickstart.md` with starting steps
+ - `research.md` with reseacht on tooling and approaches
+ - `data-model.md` with entities
+ - `internal-api.md`
