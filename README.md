@@ -32,3 +32,10 @@ It updates `copilot-instructions.md` with guidelines and creates few files:
  - `research.md` with reseacht on tooling and approaches
  - `data-model.md` with entities
  - `internal-api.md`
+
+6. Create tasks
+```
+/speckit.tasks break this down to tasks
+```
+It creates `tasks.md` file
+
