@@ -28,9 +28,11 @@ export const InterruptionForm: React.FC = () => {
         } finally {
             setIsSubmitting(false);
         }
-    }; return (
+    };
+
+    return (
         <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-md p-6 mb-6">
-            <h2 className="text-xl font-semibold mb-4">Log Interruption</h2>
+            <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Log Interruption</h2>
 
             <div className="mb-4">
                 <label htmlFor="source" className="block text-sm font-medium text-gray-700 mb-2">
@@ -40,7 +42,7 @@ export const InterruptionForm: React.FC = () => {
                     id="source"
                     value={source}
                     onChange={(e) => setSource(e.target.value as InterruptionSource)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 text-gray-900 bg-white"
                     required
                     disabled={isSubmitting}
                 >
@@ -60,7 +62,7 @@ export const InterruptionForm: React.FC = () => {
                     id="notes"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 placeholder:text-gray-500"
                     rows={3}
                     placeholder="Optional: Add context or details about this interruption"
                     disabled={isSubmitting}

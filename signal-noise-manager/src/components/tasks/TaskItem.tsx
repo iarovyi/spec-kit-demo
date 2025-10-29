@@ -21,9 +21,9 @@ export function TaskItem({ task, onToggleComplete, onEdit, onDelete }: TaskItemP
         p-4 rounded-lg border-2 transition-all
         ${isSignal
                     ? isPastIncomplete
-                        ? 'border-orange-400 bg-orange-50 dark:bg-orange-950/20'
-                        : 'border-signal bg-signal/5'
-                    : 'border-noise-light bg-noise/5'
+                        ? 'border-orange-500 bg-orange-50 dark:bg-orange-950/20'
+                        : 'border-signal bg-white dark:bg-signal/5'
+                    : 'border-noise-light bg-white dark:bg-noise/5'
                 }
         ${task.completed ? 'opacity-60' : ''}
       `}
@@ -43,7 +43,7 @@ export function TaskItem({ task, onToggleComplete, onEdit, onDelete }: TaskItemP
                     <h3
                         className={`
               text-lg font-semibold
-              ${task.completed ? 'line-through text-foreground/60' : 'text-foreground'}
+              ${task.completed ? 'line-through text-gray-600 dark:text-gray-400' : 'text-gray-900 dark:text-gray-100'}
             `}
                     >
                         {task.title}
@@ -51,7 +51,7 @@ export function TaskItem({ task, onToggleComplete, onEdit, onDelete }: TaskItemP
 
                     {/* Description */}
                     {task.description && (
-                        <p className="mt-1 text-sm text-foreground/70 whitespace-pre-wrap">
+                        <p className="mt-1 text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
                             {task.description}
                         </p>
                     )}
@@ -75,7 +75,7 @@ export function TaskItem({ task, onToggleComplete, onEdit, onDelete }: TaskItemP
                         {/* Past incomplete signal indicator */}
                         {isPastIncomplete && (
                             <span
-                                className="inline-flex items-center px-2 py-0.5 rounded font-medium bg-orange-500 text-white"
+                                className="inline-flex items-center px-2 py-0.5 rounded font-medium bg-orange-600 text-white"
                                 title="Past signal not completed - does not affect today's limit"
                             >
                                 ⏱️ Past
@@ -85,7 +85,7 @@ export function TaskItem({ task, onToggleComplete, onEdit, onDelete }: TaskItemP
                         {/* Blocked indicator */}
                         {task.linkedImpedimentIds && task.linkedImpedimentIds.length > 0 && (
                             <span
-                                className="inline-flex items-center px-2 py-0.5 rounded font-medium bg-red-500 text-white"
+                                className="inline-flex items-center px-2 py-0.5 rounded font-medium bg-red-600 text-white"
                                 title={`Blocked by ${task.linkedImpedimentIds.length} impediment(s)`}
                             >
                                 🚫 Blocked
