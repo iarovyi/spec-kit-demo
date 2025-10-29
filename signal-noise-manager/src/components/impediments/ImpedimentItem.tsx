@@ -13,15 +13,15 @@ interface ImpedimentItemProps {
 }
 
 const severityColors = {
-    High: 'bg-red-100 dark:bg-red-950/30 border-red-500 text-red-800 dark:text-red-200',
-    Medium: 'bg-orange-100 dark:bg-orange-950/30 border-orange-500 text-orange-800 dark:text-orange-200',
-    Low: 'bg-yellow-100 dark:bg-yellow-950/30 border-yellow-500 text-yellow-800 dark:text-yellow-200',
+    High: 'bg-red-50 dark:bg-red-950/30 border-red-500',
+    Medium: 'bg-orange-50 dark:bg-orange-950/30 border-orange-500',
+    Low: 'bg-yellow-50 dark:bg-yellow-950/30 border-yellow-500',
 };
 
 const severityBadgeColors = {
-    High: 'bg-red-500 text-white',
-    Medium: 'bg-orange-500 text-white',
-    Low: 'bg-yellow-500 text-black',
+    High: 'bg-red-600 text-white',
+    Medium: 'bg-orange-600 text-white',
+    Low: 'bg-yellow-600 text-white',
 };
 
 export function ImpedimentItem({
@@ -58,7 +58,7 @@ export function ImpedimentItem({
                     <p
                         className={`
               text-base mb-2 whitespace-pre-wrap
-              ${impediment.resolved ? 'line-through text-foreground/60' : 'text-foreground'}
+              ${impediment.resolved ? 'line-through text-gray-600 dark:text-gray-400' : 'text-gray-900 dark:text-gray-100'}
             `}
                     >
                         {impediment.description}
@@ -112,7 +112,7 @@ export function ImpedimentItem({
                             {onEdit && (
                                 <button
                                     onClick={() => onEdit(impediment)}
-                                    className="px-3 py-1 text-sm text-foreground/70 hover:text-foreground hover:bg-foreground/10 rounded transition"
+                                    className="px-3 py-1 text-sm text-gray-700 bg-gray-100 hover:bg-gray-200 dark:text-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded transition font-medium"
                                     aria-label={`Edit "${impediment.description}"`}
                                 >
                                     Edit

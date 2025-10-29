@@ -3,6 +3,7 @@
 import type { Task } from '@/types';
 import { SignalIndicator } from '../tasks/SignalIndicator';
 import { getTodaySignalCount, getRemainingSignalSlots } from '@/lib/utils/signalLimit';
+import { useInterruptions } from '@/lib/hooks/useInterruptions';
 
 interface DailyOverviewProps {
     tasks: Task[];
@@ -11,6 +12,16 @@ interface DailyOverviewProps {
 export function DailyOverview({ tasks }: DailyOverviewProps) {
     const signalCount = getTodaySignalCount(tasks);
     const remainingSlots = getRemainingSignalSlots(tasks, new Date().toISOString().split('T')[0]);
+    const { interruptions } = useInterruptions();
+
+    // Get today's date in YYYY-MM-DD format
+    const today = new Date().toISOString().split('T')[0];
+
+    // Count today's interruptions
+    const todayInterruptionCount = interruptions.filter(interruption => {
+        const interruptionDate = new Date(interruption.timestamp).toISOString().split('T')[0];
+        return interruptionDate === today;
+    }).length;
 
     // Get today's signals
     const todaySignals = tasks.filter(
@@ -91,6 +102,15 @@ export function DailyOverview({ tasks }: DailyOverviewProps) {
                 <div className="mt-4 p-3 bg-signal/10 rounded-lg border border-signal/30">
                     <p className="text-sm text-signal-dark font-medium">
                         ✓ All signal slots filled! Focus on completing these critical tasks.
+                    </p>
+                </div>
+            )}
+
+            {/* Today's interruption count */}
+            {todayInterruptionCount > 0 && (
+                <div className="mt-4 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <p className="text-sm text-yellow-800 font-medium">
+                        ⚠️ {todayInterruptionCount} {todayInterruptionCount === 1 ? 'interruption' : 'interruptions'} logged today
                     </p>
                 </div>
             )}

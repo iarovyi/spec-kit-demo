@@ -71,3 +71,44 @@ export type BusinessRuleError = {
 };
 
 export type AppError = ValidationError | SignalLimitError | StorageError | BusinessRuleError;
+
+// Interruption tracking types
+export enum InterruptionSource {
+    PHONE_CALL = 'phone_call',
+    EMAIL = 'email',
+    MEETING = 'meeting',
+    COLLEAGUE = 'colleague',
+    NOTIFICATION = 'notification',
+    PERSONAL = 'personal',
+    OTHER = 'other',
+}
+
+export const INTERRUPTION_SOURCE_LABELS: Record<InterruptionSource, string> = {
+    [InterruptionSource.PHONE_CALL]: 'Phone Call',
+    [InterruptionSource.EMAIL]: 'Email',
+    [InterruptionSource.MEETING]: 'Meeting',
+    [InterruptionSource.COLLEAGUE]: 'Colleague',
+    [InterruptionSource.NOTIFICATION]: 'Notification',
+    [InterruptionSource.PERSONAL]: 'Personal',
+    [InterruptionSource.OTHER]: 'Other',
+};
+
+export interface Interruption {
+    id: string;                    // UUID v4
+    timestamp: string;             // ISO 8601 UTC string - when the interruption occurred
+    source: InterruptionSource;    // Category of interruption
+    notes: string;                 // Optional context, max 1000 characters
+    createdAt: string;             // ISO 8601 UTC string - when record was created
+    updatedAt: string;             // ISO 8601 UTC string - when record was last modified
+}
+
+export interface DailyData {
+    date: string;                  // YYYY-MM-DD format
+    count: number;                 // Number of interruptions on this date
+}
+
+export interface SourceAnalysis {
+    source: InterruptionSource;    // Interruption source category
+    count: number;                 // Total interruptions from this source
+    percentage?: number;           // Percentage of total interruptions
+}

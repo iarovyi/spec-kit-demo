@@ -64,8 +64,8 @@ export function Navigation() {
                         <Link
                             href="/"
                             className={`px-4 py-2 rounded font-medium transition ${isActive('/')
-                                    ? 'bg-signal text-white'
-                                    : 'text-foreground/70 hover:text-foreground hover:bg-foreground/10'
+                                ? 'bg-signal text-white'
+                                : 'text-foreground/70 hover:text-foreground hover:bg-foreground/10'
                                 }`}
                         >
                             Dashboard
@@ -73,8 +73,8 @@ export function Navigation() {
                         <Link
                             href="/tasks"
                             className={`px-4 py-2 rounded font-medium transition ${isActive('/tasks')
-                                    ? 'bg-signal text-white'
-                                    : 'text-foreground/70 hover:text-foreground hover:bg-foreground/10'
+                                ? 'bg-signal text-white'
+                                : 'text-foreground/70 hover:text-foreground hover:bg-foreground/10'
                                 }`}
                         >
                             Tasks
@@ -82,8 +82,8 @@ export function Navigation() {
                         <Link
                             href="/goals"
                             className={`px-4 py-2 rounded font-medium transition ${isActive('/goals')
-                                    ? 'bg-signal text-white'
-                                    : 'text-foreground/70 hover:text-foreground hover:bg-foreground/10'
+                                ? 'bg-signal text-white'
+                                : 'text-foreground/70 hover:text-foreground hover:bg-foreground/10'
                                 }`}
                         >
                             Goals
@@ -91,11 +91,20 @@ export function Navigation() {
                         <Link
                             href="/impediments"
                             className={`px-4 py-2 rounded font-medium transition ${isActive('/impediments')
-                                    ? 'bg-signal text-white'
-                                    : 'text-foreground/70 hover:text-foreground hover:bg-foreground/10'
+                                ? 'bg-signal text-white'
+                                : 'text-foreground/70 hover:text-foreground hover:bg-foreground/10'
                                 }`}
                         >
                             Impediments
+                        </Link>
+                        <Link
+                            href="/interruptions"
+                            className={`px-4 py-2 rounded font-medium transition ${isActive('/interruptions')
+                                ? 'bg-signal text-white'
+                                : 'text-foreground/70 hover:text-foreground hover:bg-foreground/10'
+                                }`}
+                        >
+                            Interruptions
                         </Link>
 
                         {/* Data menu */}

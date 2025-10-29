@@ -1,5 +1,5 @@
 import { StorageSchema } from '../models/schemas';
-import type { StorageSchema as StorageSchemaType, Task, Goal, Impediment } from '@/types';
+import type { StorageSchema as StorageSchemaType, Task, Goal, Impediment, Interruption } from '@/types';
 
 const STORAGE_KEY = 'signal-noise-manager';
 const CURRENT_VERSION = 1;
@@ -173,4 +173,47 @@ export class StorageService {
             version: CURRENT_VERSION,
         };
     }
+}
+
+// Interruption storage functions (separate key for interruptions)
+const INTERRUPTIONS_KEY = 'signalNoise:interruptions';
+
+/**
+ * Load all interruptions from localStorage
+ * @returns Array of interruptions or empty array if none exist or on error
+ */
+export function loadInterruptions(): Interruption[] {
+    if (typeof window === 'undefined') return []; // Skip during SSR
+
+    try {
+        const stored = localStorage.getItem(INTERRUPTIONS_KEY);
+        return stored ? JSON.parse(stored) : [];
+    } catch (error) {
+        console.error('Failed to load interruptions:', error);
+        return [];
+    }
+}
+
+/**
+ * Save interruptions array to localStorage
+ * @param interruptions - Array of interruption records to save
+ * @throws Error if localStorage quota exceeded or unavailable
+ */
+export function saveInterruptions(interruptions: Interruption[]): void {
+    if (typeof window === 'undefined') return; // Skip during SSR
+
+    try {
+        localStorage.setItem(INTERRUPTIONS_KEY, JSON.stringify(interruptions));
+    } catch (error) {
+        console.error('Failed to save interruptions:', error);
+        throw new Error('Storage quota exceeded or unavailable');
+    }
+}
+
+/**
+ * Clear all interruption data from localStorage
+ */
+export function clearInterruptions(): void {
+    if (typeof window === 'undefined') return; // Skip during SSR
+    localStorage.removeItem(INTERRUPTIONS_KEY);
 }
