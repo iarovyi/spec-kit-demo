@@ -92,11 +92,15 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-006**: System MUST define required static pages, page titles, metadata, and primary navigation labels
+- **FR-007**: System MUST define responsive behavior for mobile and desktop viewports
+- **FR-008**: System MUST define accessibility expectations for semantic structure, keyboard access, contrast, and media alternatives
+- **FR-009**: System MUST define performance and asset constraints for images, scripts, styles, and third-party embeds
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-010**: System MUST submit forms via [NEEDS CLARIFICATION: static form provider or client-only behavior not specified]
+- **FR-011**: System MUST include analytics via [NEEDS CLARIFICATION: provider, consent, and privacy requirements not specified]
 
 ### Key Entities *(include if feature involves data)*
 

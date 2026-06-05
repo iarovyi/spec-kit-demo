@@ -7,7 +7,7 @@ description: "Task list template for feature implementation"
 
 **Input**: Design documents from `/specs/[###-feature-name]/`
 
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/ if applicable
 
 **Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
 
@@ -22,9 +22,10 @@ description: "Task list template for feature implementation"
 ## Path Conventions
 
 - **Single project**: `src/`, `tests/` at repository root
+- **Static website**: `src/`, `public/`, `tests/accessibility/`, `tests/visual/` at repository root
 - **Web app**: `backend/src/`, `frontend/src/`
 - **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- Paths shown below assume a static website - adjust based on plan.md structure
 
 <!--
   ============================================================================
@@ -33,8 +34,8 @@ description: "Task list template for feature implementation"
   The /speckit.tasks command MUST replace these with actual tasks based on:
   - User stories from spec.md (with their priorities P1, P2, P3...)
   - Feature requirements from plan.md
-  - Entities from data-model.md
-  - Endpoints from contracts/
+  - Content/data entities from data-model.md
+  - Endpoints from contracts/ only when the plan includes runtime or third-party integrations
 
   Tasks MUST be organized by user story so each story can be:
   - Implemented independently
@@ -63,12 +64,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Establish static site source, public asset, and build output structure
+- [ ] T005 [P] Configure responsive layout tokens and shared style foundations
+- [ ] T006 [P] Configure accessibility, visual, linting, and formatting checks
+- [ ] T007 Create shared content/data structures that all stories depend on
+- [ ] T008 Configure metadata, sitemap, robots, or feed generation if required
+- [ ] T009 Setup local preview and deployment configuration
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -84,17 +85,17 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Accessibility test for [user journey] in tests/accessibility/test_[name].py
+- [ ] T011 [P] [US1] Visual/responsive test for [user journey] in tests/visual/test_[name].py
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Create [Content/Component1] in src/[location]/[file]
+- [ ] T013 [P] [US1] Create [Content/Component2] in src/[location]/[file]
+- [ ] T014 [US1] Implement responsive layout and interaction in src/[location]/[file] (depends on T012, T013)
+- [ ] T015 [US1] Add page metadata, headings, and navigation state
+- [ ] T016 [US1] Add validation and fallback behavior for user inputs or embedded content
+- [ ] T017 [US1] Optimize assets and prevent layout shift for user story 1
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -108,14 +109,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Accessibility test for [user journey] in tests/accessibility/test_[name].py
+- [ ] T019 [P] [US2] Visual/responsive test for [user journey] in tests/visual/test_[name].py
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T020 [P] [US2] Create [Content/Component] in src/[location]/[file]
+- [ ] T021 [US2] Implement static content or client-side behavior in src/[location]/[file]
+- [ ] T022 [US2] Add page metadata, responsive behavior, and asset constraints
 - [ ] T023 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
@@ -130,14 +131,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Accessibility test for [user journey] in tests/accessibility/test_[name].py
+- [ ] T025 [P] [US3] Visual/responsive test for [user journey] in tests/visual/test_[name].py
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Create [Content/Component] in src/[location]/[file]
+- [ ] T027 [US3] Implement static content or client-side behavior in src/[location]/[file]
+- [ ] T028 [US3] Add page metadata, responsive behavior, and asset constraints
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -155,7 +156,9 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+- [ ] TXXX Accessibility and responsive layout audit
+- [ ] TXXX Static asset, metadata, and SEO audit
+- [ ] TXXX Security and privacy hardening for forms, embeds, and external assets
 - [ ] TXXX Run quickstart.md validation
 
 ---
@@ -200,12 +203,12 @@ Examples of foundational tasks (adjust based on your project):
 
 ```bash
 # Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+Task: "Accessibility test for [user journey] in tests/accessibility/test_[name].py"
+Task: "Visual/responsive test for [user journey] in tests/visual/test_[name].py"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch independent content/components for User Story 1 together:
+Task: "Create [Content/Component1] in src/[location]/[file]"
+Task: "Create [Content/Component2] in src/[location]/[file]"
 ```
 
 ---

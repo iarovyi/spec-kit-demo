@@ -40,7 +40,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Static-first delivery: plan uses static files/build output by default; any runtime server,
+  database, or private API exception is justified with rejected static alternatives.
+- Accessible responsive experience: supported desktop/mobile viewports, semantic structure,
+  keyboard behavior, and WCAG 2.2 AA expectations are defined.
+- Content and SEO integrity: required copy, metadata, heading hierarchy, URLs, and media
+  alternatives are identified.
+- Performance and asset discipline: page weight, render-blocking work, image/media sizing,
+  and third-party asset constraints are budgeted.
+- Progressive enhancement and maintainability: essential content/navigation remain usable
+  without fragile client-side behavior, and source/build output boundaries are clear.
 
 ## Project Structure
 
@@ -65,16 +74,19 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+# [REMOVE IF UNUSED] Option 1: Static website (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── assets/
+├── components/
+├── content/
+└── styles/
+
+public/
+└── [static files copied as-is]
 
 tests/
-├── contract/
-├── integration/
+├── accessibility/
+├── visual/
 └── unit/
 
 # [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
