@@ -8,6 +8,16 @@
 
 **Input**: User description: "I want to build a website for my personal time management that follows ideas of Steve Jobs time management. All work can be categorized as noice or signal. Everyday there should be no more then 3 tasks of type signal because it represent most critical work that I should focus on. All other work is categorized as noise. Website should allow to manage work, categorize it, view signals. I should also be able to manage a list of impediments and goals."
 
+## Clarifications
+
+### Session 2026-06-05
+
+- Q: How should personal planning data persist and what privacy boundary applies? → A: Same-device private storage only.
+- Q: What primary navigation and static content metadata must be specified? → A: Today, Signals, Goals, Impediments.
+- Q: How should goals and impediments relate to daily tasks? → A: Context only, no required linking.
+- Q: What responsive and accessibility baseline should acceptance tests enforce? → A: WCAG 2.2 AA, 360px+.
+- Q: What performance and dependency constraints should guide the static website? → A: No embeds; 200KB initial assets.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Plan Daily Signals (Priority: P1)
@@ -64,6 +74,7 @@ As a person reflecting on priorities, I want to maintain goals and impediments s
 - A completed task remains categorized as signal or noise for review but does not appear as active work.
 - Duplicate task, goal, or impediment names are allowed when dates or context make them distinct.
 - Very long task, goal, or impediment text remains readable without breaking mobile or desktop layouts.
+- If same-device storage is unavailable, full, or cleared, the website explains that changes cannot be preserved and keeps core planning views usable for the current visit when possible.
 
 ## Requirements *(mandatory)*
 
@@ -80,20 +91,21 @@ As a person reflecting on priorities, I want to maintain goals and impediments s
 - **FR-009**: System MUST allow the user to assign tasks to a calendar day.
 - **FR-010**: System MUST allow the user to maintain a list of goals, including creating, viewing, editing, marking status, and deleting goals.
 - **FR-011**: System MUST allow the user to maintain a list of impediments, including creating, viewing, editing, resolving, reopening, and deleting impediments.
-- **FR-012**: System MUST make active goals and active impediments visible from the primary planning experience.
+- **FR-012**: System MUST make active goals and active impediments visible from the primary planning experience as decision-making context without requiring tasks to be linked to goals or impediments.
 - **FR-013**: System MUST clearly distinguish active, completed, and resolved items.
-- **FR-014**: System MUST preserve the user's task, goal, and impediment information between visits on the same device.
-- **FR-015**: System MUST define required static pages, page titles, metadata, and primary navigation labels for the planning, signals, goals, and impediments experiences.
-- **FR-016**: System MUST define responsive behavior for mobile and desktop viewports.
-- **FR-017**: System MUST define accessibility expectations for semantic structure, keyboard access, contrast, focus states, form labels, and non-color category indicators.
-- **FR-018**: System MUST define performance and asset constraints for images, scripts, styles, and third-party embeds.
+- **FR-014**: System MUST preserve the user's task, goal, and impediment information between visits on the same device and browser profile only; accounts, sharing, and cross-device synchronization are outside scope.
+- **FR-015**: System MUST provide primary navigation labels for Today, Signals, Goals, and Impediments, with each experience having a matching page title and concise metadata describing its purpose.
+- **FR-016**: System MUST support mobile and desktop layouts from 360px viewport width upward without overlapping text, hidden primary actions, or horizontal scrolling.
+- **FR-017**: System MUST meet WCAG 2.2 AA expectations for semantic structure, keyboard access, contrast, focus states, form labels, and non-color category indicators.
+- **FR-018**: System MUST avoid required third-party embeds, keep initial authored assets under 200KB before compression, and use no images unless they have explicit dimensions, responsive constraints, and descriptive alternatives.
+- **FR-019**: System MUST communicate when same-device storage is unavailable or cleared so the user understands whether changes will be retained after the current visit.
 
 ### Key Entities
 
-- **Task**: A piece of work assigned to a day, categorized as signal or noise, with a title, optional notes, status, and creation/update history.
+- **Task**: A piece of work assigned to one calendar day, categorized as signal or noise, with a unique identifier, title, optional notes, status of active or completed, and creation/update history.
 - **Day Plan**: The selected calendar day and its active signal and noise tasks, including the rule that active signal tasks cannot exceed three.
-- **Goal**: A desired outcome that guides priority choices, with a title, optional description, and status such as active or completed.
-- **Impediment**: A blocker or friction point that may affect progress, with a title, optional description, and status such as active or resolved.
+- **Goal**: A desired outcome that guides priority choices, with a unique identifier, title, optional description, and status of active or completed.
+- **Impediment**: A blocker or friction point that may affect progress, with a unique identifier, title, optional description, and status of active or resolved.
 
 ## Success Criteria *(mandatory)*
 
@@ -105,6 +117,8 @@ As a person reflecting on priorities, I want to maintain goals and impediments s
 - **SC-004**: The user can complete the primary daily planning flow with no more than three signal tasks in under 2 minutes.
 - **SC-005**: At least 90% of task, goal, and impediment management actions are understandable without external instructions during usability review.
 - **SC-006**: The website remains usable on common mobile and desktop viewport sizes without overlapping text, hidden primary actions, or horizontal scrolling.
+- **SC-007**: Keyboard-only review confirms the user can reach and operate all primary navigation, task, goal, and impediment actions without a pointer.
+- **SC-008**: A production build or static preview confirms initial authored scripts, styles, and required media stay under 200KB before compression and require no third-party embeds to render the primary planning experience.
 
 ## Assumptions
 
@@ -114,3 +128,4 @@ As a person reflecting on priorities, I want to maintain goals and impediments s
 - Goals and impediments are personal planning aids and do not require sharing, permissions, or approval workflows.
 - Information is expected to persist for return visits on the same device; cross-device synchronization is outside the initial scope.
 - The experience should favor quick capture, clear prioritization, and minimal daily decision fatigue over complex project management features.
+- Goals and impediments guide selection of daily signals but do not need direct relationships to individual tasks for the initial release.
