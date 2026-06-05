@@ -18,11 +18,11 @@
 
 **Purpose**: Initialize the static Next.js project, build configuration, and validation tooling.
 
-- [ ] T001 Create `package.json` with Next.js, React, TypeScript, Playwright, and scripts for dev, build, typecheck, and test
-- [ ] T002 Create `next.config.ts` with static export configuration and no runtime server requirements
-- [ ] T003 [P] Create `tsconfig.json` for TypeScript 5.x and Next.js App Router support
-- [ ] T004 [P] Create `.gitignore` entries for `node_modules/`, `.next/`, `out/`, and Playwright artifacts
-- [ ] T005 [P] Create `playwright.config.ts` with local web server, desktop viewport, and 360px mobile project settings
+- [X] T001 Create `package.json` with Next.js, React, TypeScript, Playwright, and scripts for dev, build, typecheck, and test
+- [X] T002 Create `next.config.ts` with static export configuration and no runtime server requirements
+- [X] T003 [P] Create `tsconfig.json` for TypeScript 5.x and Next.js App Router support
+- [X] T004 [P] Create `.gitignore` entries for `node_modules/`, `.next/`, `out/`, and Playwright artifacts
+- [X] T005 [P] Create `playwright.config.ts` with local web server, desktop viewport, and 360px mobile project settings
 
 ---
 
@@ -32,16 +32,16 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T006 Create `app/layout.tsx` with root metadata defaults, document language, and global shell wiring
-- [ ] T007 Create `app/globals.css` with responsive layout tokens, focus states, form states, non-color status indicators, and 360px-safe constraints
-- [ ] T008 Create `components/PlannerShell.tsx` with keyboard-reachable navigation for Today, Signals, Goals, and Impediments
-- [ ] T009 [P] Create `lib/plannerTypes.ts` with Task, DayPlan, Goal, Impediment, PlannerStorageSnapshot, category, and status types
-- [ ] T010 [P] Create `lib/date.ts` with local `YYYY-MM-DD` helpers for selected-day behavior
-- [ ] T011 Create `lib/signalLimit.ts` with shared validation for create, edit, move, reopen, and category-change operations
-- [ ] T012 Create `lib/plannerStore.ts` with versioned `localStorage` persistence, snapshot validation, and in-memory fallback state
-- [ ] T013 Create `components/StorageNotice.tsx` to communicate unavailable, failed, or cleared same-device storage states
-- [ ] T014 [P] Create `tests/unit/signalLimit.test.ts` covering active signal count, completed signal exemption, category changes, moves, and reopen behavior
-- [ ] T015 Create `tests/e2e/planner.spec.ts` with shared Playwright setup helpers for navigation, keyboard interaction, and local storage isolation
+- [X] T006 Create `app/layout.tsx` with root metadata defaults, document language, and global shell wiring
+- [X] T007 Create `app/globals.css` with responsive layout tokens, focus states, form states, non-color status indicators, and 360px-safe constraints
+- [X] T008 Create `components/PlannerShell.tsx` with keyboard-reachable navigation for Today, Signals, Goals, and Impediments
+- [X] T009 [P] Create `lib/plannerTypes.ts` with Task, DayPlan, Goal, Impediment, PlannerStorageSnapshot, category, and status types
+- [X] T010 [P] Create `lib/date.ts` with local `YYYY-MM-DD` helpers for selected-day behavior
+- [X] T011 Create `lib/signalLimit.ts` with shared validation for create, edit, move, reopen, and category-change operations
+- [X] T012 Create `lib/plannerStore.ts` with versioned `localStorage` persistence, snapshot validation, and in-memory fallback state
+- [X] T013 Create `components/StorageNotice.tsx` to communicate unavailable, failed, or cleared same-device storage states
+- [X] T014 [P] Create `tests/unit/signalLimit.test.ts` covering active signal count, completed signal exemption, category changes, moves, and reopen behavior
+- [X] T015 Create `tests/e2e/planner.spec.ts` with shared Playwright setup helpers for navigation, keyboard interaction, and local storage isolation
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in priority order or in parallel by story.
 
@@ -55,18 +55,18 @@
 
 ### Tests for User Story 1
 
-- [ ] T016 [P] [US1] Add Playwright coverage for creating three signals and preventing a fourth signal in `tests/e2e/planner.spec.ts`
-- [ ] T017 [P] [US1] Add Playwright keyboard-only coverage for creating, editing, completing, reopening, deleting, and recategorizing signal tasks in `tests/e2e/planner.spec.ts`
+- [X] T016 [P] [US1] Add Playwright coverage for creating three signals and preventing a fourth signal in `tests/e2e/planner.spec.ts`
+- [X] T017 [P] [US1] Add Playwright keyboard-only coverage for creating, editing, completing, reopening, deleting, and recategorizing signal tasks in `tests/e2e/planner.spec.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] Create `components/TaskForm.tsx` with labeled title, notes, date, category, status, validation message, and submit controls
-- [ ] T019 [P] [US1] Create `components/TaskList.tsx` with active signal list, completed task review, edit, complete, reopen, delete, and signal-to-noise actions
-- [ ] T020 [US1] Create `app/page.tsx` for Today with selected date, task capture, capped active signal list, completed task review, and storage notice integration
-- [ ] T021 [US1] Create `app/signals/page.tsx` with selected date, active signal list, empty state, remaining capacity indicator, and signal task operations
-- [ ] T022 [US1] Wire task mutations in `lib/plannerStore.ts` to enforce `lib/signalLimit.ts` for create, edit, move, reopen, and category-change flows
-- [ ] T023 [US1] Add route metadata for Today and Signals in `app/page.tsx` and `app/signals/page.tsx` matching `contracts/ui-contract.md`
-- [ ] T024 [US1] Add accessible validation and focus handling for the fourth-signal error in `components/TaskForm.tsx`
+- [X] T018 [P] [US1] Create `components/TaskForm.tsx` with labeled title, notes, date, category, status, validation message, and submit controls
+- [X] T019 [P] [US1] Create `components/TaskList.tsx` with active signal list, completed task review, edit, complete, reopen, delete, and signal-to-noise actions
+- [X] T020 [US1] Create `app/page.tsx` for Today with selected date, task capture, capped active signal list, completed task review, and storage notice integration
+- [X] T021 [US1] Create `app/signals/page.tsx` with selected date, active signal list, empty state, remaining capacity indicator, and signal task operations
+- [X] T022 [US1] Wire task mutations in `lib/plannerStore.ts` to enforce `lib/signalLimit.ts` for create, edit, move, reopen, and category-change flows
+- [X] T023 [US1] Add route metadata for Today and Signals in `app/page.tsx` and `app/signals/page.tsx` matching `contracts/ui-contract.md`
+- [X] T024 [US1] Add accessible validation and focus handling for the fourth-signal error in `components/TaskForm.tsx`
 
 **Checkpoint**: User Story 1 is fully functional and testable independently as the MVP.
 
@@ -80,15 +80,15 @@
 
 ### Tests for User Story 2
 
-- [ ] T025 [P] [US2] Add Playwright coverage for default noise creation, edit, complete, reopen, and delete flows in `tests/e2e/planner.spec.ts`
-- [ ] T026 [P] [US2] Add Playwright responsive coverage for separated signal, noise, and completed task regions at 360px and desktop widths in `tests/e2e/planner.spec.ts`
+- [X] T025 [P] [US2] Add Playwright coverage for default noise creation, edit, complete, reopen, and delete flows in `tests/e2e/planner.spec.ts`
+- [X] T026 [P] [US2] Add Playwright responsive coverage for separated signal, noise, and completed task regions at 360px and desktop widths in `tests/e2e/planner.spec.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T027 [US2] Extend `components/TaskList.tsx` with active noise list, category labels, completed/noise distinctions, and long-text wrapping behavior
-- [ ] T028 [US2] Extend `app/page.tsx` with broader selected-day work view containing active signal, active noise, and completed task sections
-- [ ] T029 [US2] Ensure `components/TaskForm.tsx` defaults new tasks to noise unless signal is explicitly selected
-- [ ] T030 [US2] Add accessible structural separation and non-color indicators for signal, noise, active, and completed task states in `app/globals.css`
+- [X] T027 [US2] Extend `components/TaskList.tsx` with active noise list, category labels, completed/noise distinctions, and long-text wrapping behavior
+- [X] T028 [US2] Extend `app/page.tsx` with broader selected-day work view containing active signal, active noise, and completed task sections
+- [X] T029 [US2] Ensure `components/TaskForm.tsx` defaults new tasks to noise unless signal is explicitly selected
+- [X] T030 [US2] Add accessible structural separation and non-color indicators for signal, noise, active, and completed task states in `app/globals.css`
 
 **Checkpoint**: User Stories 1 and 2 both work independently and together for daily work management.
 
@@ -102,18 +102,18 @@
 
 ### Tests for User Story 3
 
-- [ ] T031 [P] [US3] Add Playwright coverage for goal create, edit, complete, reopen, delete, and Today context visibility in `tests/e2e/planner.spec.ts`
-- [ ] T032 [P] [US3] Add Playwright coverage for impediment create, edit, resolve, reopen, delete, and Today context visibility in `tests/e2e/planner.spec.ts`
+- [X] T031 [P] [US3] Add Playwright coverage for goal create, edit, complete, reopen, delete, and Today context visibility in `tests/e2e/planner.spec.ts`
+- [X] T032 [P] [US3] Add Playwright coverage for impediment create, edit, resolve, reopen, delete, and Today context visibility in `tests/e2e/planner.spec.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T033 [P] [US3] Create `components/GoalList.tsx` with goal creation, editing, active/completed grouping, complete, reopen, and delete controls
-- [ ] T034 [P] [US3] Create `components/ImpedimentList.tsx` with impediment creation, editing, active/resolved grouping, resolve, reopen, and delete controls
-- [ ] T035 [US3] Create `app/goals/page.tsx` with Goals page title, metadata, goal form, active goals, and completed goals
-- [ ] T036 [US3] Create `app/impediments/page.tsx` with Impediments page title, metadata, impediment form, active impediments, and resolved impediments
-- [ ] T037 [US3] Extend `app/page.tsx` to show active goals and active impediments as planning context without requiring task links
-- [ ] T038 [US3] Extend `lib/plannerStore.ts` with goal and impediment mutations, validation, timestamp updates, and persistence in the versioned snapshot
-- [ ] T039 [US3] Add non-color active/completed/resolved distinctions and long-text wrapping for goals and impediments in `app/globals.css`
+- [X] T033 [P] [US3] Create `components/GoalList.tsx` with goal creation, editing, active/completed grouping, complete, reopen, and delete controls
+- [X] T034 [P] [US3] Create `components/ImpedimentList.tsx` with impediment creation, editing, active/resolved grouping, resolve, reopen, and delete controls
+- [X] T035 [US3] Create `app/goals/page.tsx` with Goals page title, metadata, goal form, active goals, and completed goals
+- [X] T036 [US3] Create `app/impediments/page.tsx` with Impediments page title, metadata, impediment form, active impediments, and resolved impediments
+- [X] T037 [US3] Extend `app/page.tsx` to show active goals and active impediments as planning context without requiring task links
+- [X] T038 [US3] Extend `lib/plannerStore.ts` with goal and impediment mutations, validation, timestamp updates, and persistence in the versioned snapshot
+- [X] T039 [US3] Add non-color active/completed/resolved distinctions and long-text wrapping for goals and impediments in `app/globals.css`
 
 **Checkpoint**: All user stories are independently functional and provide the complete planning experience.
 
@@ -123,15 +123,15 @@
 
 **Purpose**: Validate static delivery, accessibility, performance, metadata, persistence failure handling, and documentation.
 
-- [ ] T040 [P] Run TypeScript validation through `package.json` script `typecheck` and fix issues in touched TypeScript files
-- [ ] T041 Run unit and Playwright validation through `package.json` script `test` and fix regressions in `tests/unit/signalLimit.test.ts` and `tests/e2e/planner.spec.ts`
-- [ ] T042 Run production static export through `package.json` script `build` and confirm output is generated in `out/`
-- [ ] T043 [P] Verify page titles, route metadata, navigation labels, and page headings against `specs/001-signal-noise-planner/contracts/ui-contract.md`
-- [ ] T044 [P] Verify WCAG 2.2 AA keyboard access, focus visibility, form labels, contrast, and non-color indicators in `app/globals.css` and `components/PlannerShell.tsx`
-- [ ] T045 [P] Verify 360px, tablet, and desktop layouts have no horizontal scrolling, hidden primary actions, overlapping text, or broken long text in `tests/e2e/planner.spec.ts`
-- [ ] T046 Verify storage unavailable, storage full, invalid snapshot, and cleared storage notices in `components/StorageNotice.tsx` and `lib/plannerStore.ts`
-- [ ] T047 Verify initial authored scripts, styles, and required media remain under 200KB before compression using build output referenced by `out/`
-- [ ] T048 Update `README.md` with setup, dev, build, static preview, and validation commands from `specs/001-signal-noise-planner/quickstart.md`
+- [X] T040 [P] Run TypeScript validation through `package.json` script `typecheck` and fix issues in touched TypeScript files
+- [X] T041 Run unit and Playwright validation through `package.json` script `test` and fix regressions in `tests/unit/signalLimit.test.ts` and `tests/e2e/planner.spec.ts`
+- [X] T042 Run production static export through `package.json` script `build` and confirm output is generated in `out/`
+- [X] T043 [P] Verify page titles, route metadata, navigation labels, and page headings against `specs/001-signal-noise-planner/contracts/ui-contract.md`
+- [X] T044 [P] Verify WCAG 2.2 AA keyboard access, focus visibility, form labels, contrast, and non-color indicators in `app/globals.css` and `components/PlannerShell.tsx`
+- [X] T045 [P] Verify 360px, tablet, and desktop layouts have no horizontal scrolling, hidden primary actions, overlapping text, or broken long text in `tests/e2e/planner.spec.ts`
+- [X] T046 Verify storage unavailable, storage full, invalid snapshot, and cleared storage notices in `components/StorageNotice.tsx` and `lib/plannerStore.ts`
+- [X] T047 Verify initial authored scripts, styles, and required media remain under 200KB before compression using build output referenced by `out/`
+- [X] T048 Update `README.md` with setup, dev, build, static preview, and validation commands from `specs/001-signal-noise-planner/quickstart.md`
 
 ---
 
